@@ -1,0 +1,34 @@
+[project]
+name = "dagster-gcp-pipeline-simple"
+version = "0.1.0"
+description = "Dagster data pipeline with GCP, Snowflake, and dbt"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    {name = "Siqi Hu", email = "siqi.hu@hotmail.com"}
+]
+dependencies = [
+    "dagster>=1.12.6",
+    "dagster-cloud>=1.12.6",
+    "dagster-dg-cli>=1.12.6",
+    "dagster-embedded-elt>=0.28.6",
+    "dagster-snowflake>=0.28.6",
+    "dlt[snowflake]>=1.20.0",
+    "pymongo>=4.15.5",
+    "scikit-learn>=1.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "dagster-webserver>=1.12.6",
+    "pre-commit>=4.5.1",
+    "pytest>=9.0.2",
+    "ruff>=0.14.9",
+]
+
+[tool.dg]
+directory_type = "project"
+
+[tool.dg.project]
+root_module = "dagster_gcp_pipeline"
+code_location_target_module = "dagster_gcp_pipeline.definitions"
